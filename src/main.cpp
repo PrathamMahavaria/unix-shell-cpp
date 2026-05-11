@@ -73,59 +73,72 @@ int main(int argc,char **argv) {
         bool inSingleQuote = false;
         bool isDoubleQuote = false;
         bool hash=false;
-        for (char c : line) {
-            if (c=='\"'){
-                if(inSingleQuote){
-                    current+=c;
-                }
-                else if(hash){
-                    current+=c;
-                    hash=!hash;
-                }
-                else{
-                    isDoubleQuote=!isDoubleQuote;
-                }
-            }
-            else if(c=='\\'){
-                if(hash){
-                    current+=c;
-                    hash=!hash;
-                }
-                else{
-                    hash=!hash;
-                }
-            }
-            else if (c == '\'') {
-                if(isDoubleQuote){
-                    current+=c;
-                }
-                else if(hash){
-                    current+=c;
-                    hash=!hash;
-                }
-                else{
-                    inSingleQuote = !inSingleQuote;
-                }
-                
-            }
-            else if (c == ' ' && !inSingleQuote && !isDoubleQuote) {
+        for (int i = 0; i < line.size(); i++) {
 
-                if(hash){
-                    current+=c;
-                    hash=!hash;
+            char c = line[i];
+
+            // inside single quotes
+            if (inSingleQuote) {
+
+                if (c == '\'') {
+                    inSingleQuote = false;
                 }
-                else{
+                else {
+                    current += c;
+                }
+
+                continue;
+            }
+
+            // inside double quotes
+            if (isDoubleQuote) {
+
+                if (c == '"') {
+                    isDoubleQuote = false;
+                }
+                else if (c == '\\' && i + 1 < line.size()) {
+
+                    current += line[i + 1];
+                    i++;
+                }
+                else {
+                    current += c;
+                }
+
+                continue;
+            }
+
+            // entering quotes
+            if (c == '\'') {
+                inSingleQuote = true;
+                continue;
+            }
+
+            if (c == '"') {
+                isDoubleQuote = true;
+                continue;
+            }
+
+            // backslash escaping
+            if (c == '\\' && i + 1 < line.size()) {
+
+                current += line[i + 1];
+                i++;
+                continue;
+            }
+
+            // token split
+            if (c == ' ') {
+
+                if (!current.empty()) {
                     parts.push_back(current);
                     current = "";
                 }
 
+                continue;
             }
-            
 
-            else {
-
-                current += c;
-            }
+            current += c;
         }
 
         if (!current.empty()) {
