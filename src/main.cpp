@@ -98,10 +98,36 @@ int main(int argc,char **argv) {
             continue;
         }
 
+
+        // pwd
         else if(cmd=="pwd"){
             builtin_pwd();
             continue;
         }
+
+
+        if (parts[0] == "cd") {
+            const char* path;
+
+            if (parts.size() == 1) {
+                path = getenv("HOME");
+                if (!path) {
+                    cout << "cd: HOME not set\n";
+                    continue;
+                }
+            } else {
+                path = parts[1].c_str();
+            }
+
+            if (chdir(path) != 0) {
+                cout << "cd: " << path << ": No such file or directory\n";
+            }
+
+            continue;
+        }
+
+
+
 
         // --------------------------
         // Built-in: type
