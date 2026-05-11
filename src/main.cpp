@@ -19,7 +19,7 @@ int main() {
    }
 
    else{
-    if(s[0]='e'&&s[1]=='c'&&s[2]=='h'&&s[3]=='o'){
+    if(s[0]=='e'&&s[1]=='c'&&s[2]=='h'&&s[3]=='o'){
       for(int i=5;i<s.size();i++){
         cout<<s[i];
       }
