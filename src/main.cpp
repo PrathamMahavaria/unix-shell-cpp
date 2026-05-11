@@ -113,7 +113,7 @@ int main(int argc,char **argv) {
                 if(hash){
                     current+=c;
                     hash=!hash;
-                    
+                    continue;
                 }
                 
                 if (!current.empty()) {
