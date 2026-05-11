@@ -115,13 +115,7 @@ int main(int argc,char **argv) {
                     hash=!hash;
                     continue;
                 }
-                else{
-                    if (!current.empty()) {
-                    parts.push_back(current);
-                    current = "";
-                    }
-                }
-
+                
                 if (!current.empty()) {
                     parts.push_back(current);
                     current = "";
