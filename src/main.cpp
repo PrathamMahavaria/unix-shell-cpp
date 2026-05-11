@@ -66,16 +66,36 @@ int main(int argc,char **argv) {
     while (true) {
         cout << "$ ";
         string line;
-        if (!getline(cin, line)) break;
-        if (line.empty()) continue;
-
-        // Split the input line into tokens
-        istringstream iss(line);
         vector<string> parts;
-        string word;
-        while (iss >> word)
-            parts.push_back(word);
-        if (parts.empty()) continue;
+
+        string current = "";
+        bool inSingleQuote = false;
+
+        for (char c : line) {
+
+            if (c == '\'') {
+
+                inSingleQuote = !inSingleQuote;
+            }
+
+            else if (c == ' ' && !inSingleQuote) {
+
+                if (!current.empty()) {
+                    parts.push_back(current);
+                    current = "";
+                }
+
+            }
+
+            else {
+
+                current += c;
+            }
+        }
+
+        if (!current.empty()) {
+            parts.push_back(current);
+        }
 
         string cmd = parts[0];
 
