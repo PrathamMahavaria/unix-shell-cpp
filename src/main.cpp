@@ -50,6 +50,15 @@ const char* pathEnv = getenv("PATH");
 
             return false;
 }
+
+void builtin_pwd() {
+    char cwd[1024];
+    getcwd(cwd, sizeof(cwd));
+    cout << cwd << endl;
+}
+
+
+
 int main(int argc,char **argv) {
     cout << unitbuf;
     cerr << unitbuf;
@@ -86,6 +95,11 @@ int main(int argc,char **argv) {
                 if (i + 1 < parts.size()) cout << " ";
             }
             cout << '\n';
+            continue;
+        }
+
+        else if(cmd=="pwd"){
+            builtin_pwd();
             continue;
         }
 
@@ -140,3 +154,4 @@ int main(int argc,char **argv) {
 
     }
 }
+
