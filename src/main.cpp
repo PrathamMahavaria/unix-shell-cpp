@@ -112,7 +112,7 @@ int main(int argc,char **argv) {
             if (parts.size() == 1) {
                 path = getenv("HOME");
                 if (!path) {
-                    cout << "$ cd: HOME not set\n";
+                    cout << "cd: HOME not set\n";
                     continue;
                 }
             }
@@ -120,7 +120,7 @@ int main(int argc,char **argv) {
             else if (parts.size()==2&&parts[1]=="~"){
                 path = getenv("HOME");
                 if (!path) {
-                    cout << "$ cd: HOME not set\n";
+                    cout << "cd: HOME not set\n";
                     continue;
                 }
             }
@@ -131,7 +131,7 @@ int main(int argc,char **argv) {
             
             
                 if (chdir(path) != 0) {
-                cout << "$ cd: " << path << ": No such file or directory\n";
+                cout << "cd: " << path << ": No such file or directory\n";
             
 
             continue;
