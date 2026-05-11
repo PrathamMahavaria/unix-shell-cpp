@@ -66,6 +66,7 @@ int main(int argc,char **argv) {
     while (true) {
         cout << "$ ";
         string line;
+        getline(cin,line);
         vector<string> parts;
 
         string current = "";
