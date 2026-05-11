@@ -9,11 +9,14 @@ int main() {
   std::cerr << std::unitbuf;
 
   // TODO: Uncomment the code below to pass the first stage
-   cout << "$ ";
+  bool gay=true;
+  while(gay){
+     cout << "$ ";
    string s;
    getline(cin,s);
    cout<<s<<": command not found\n";
    
+  }
 
 
 }
