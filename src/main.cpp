@@ -115,18 +115,24 @@ int main(int argc,char **argv) {
                     cout << "cd: HOME not set\n";
                     continue;
                 }
-            } else {
+            }
+            
+            else if (parts.size()==2&&parts[1]=="~"){
+                path = getenv("HOME");
+                if (!path) {
+                    cout << "cd: HOME not set\n";
+                    continue;
+                }
+            }
+            else {
                 path = parts[1].c_str();
             }
 
-            if(parts[1]=="~"){
-                path = getenv("HOME");
-                cout<<path<<"\n";
-            }
-            else{
+            
+            
                 if (chdir(path) != 0) {
                 cout << "cd: " << path << ": No such file or directory\n";
-            }
+            
 
             continue;
             }
