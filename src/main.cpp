@@ -119,11 +119,19 @@ int main(int argc,char **argv) {
                 path = parts[1].c_str();
             }
 
-            if (chdir(path) != 0) {
+            if(parts[1]=="~"){
+                path = getenv("HOME");
+                cout<<path<<"\n";
+            }
+            else{
+                if (chdir(path) != 0) {
                 cout << "cd: " << path << ": No such file or directory\n";
             }
 
             continue;
+            }
+
+            
         }
 
 
