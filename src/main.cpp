@@ -71,15 +71,28 @@ int main(int argc,char **argv) {
 
         string current = "";
         bool inSingleQuote = false;
+        bool isDoubleQuote = false;
 
         for (char c : line) {
-
+            if (c=='"'){
+                if(inSingleQuote){
+                    current+=c;
+                }
+                else{
+                    isDoubleQuote=!isDoubleQuote;
+                }
+            }
             if (c == '\'') {
-
-                inSingleQuote = !inSingleQuote;
+                if(isDoubleQuote){
+                    current+=c;
+                }
+                else{
+                    inSingleQuote = !inSingleQuote;
+                }
+                
             }
 
-            else if (c == ' ' && !inSingleQuote) {
+            else if (c == ' ' && !inSingleQuote&&!isDoubleQuote) {
 
                 if (!current.empty()) {
                     parts.push_back(current);
