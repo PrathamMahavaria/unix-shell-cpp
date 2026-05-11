@@ -17,8 +17,18 @@ int main() {
    if(s=="exit"){
     gay=false;
    }
+
    else{
-    cout<<s<<": command not found\n";
+    if(s[0]='e'&&s[1]=='c'&&s[2]=='h'&&s[3]=='o'){
+      for(int i=5;i<s.size();i++){
+        cout<<s[i];
+      }
+      cout<<"\n";
+    }
+    else{
+      cout<<s<<": command not found\n";
+    }
+
    }
    
   }
