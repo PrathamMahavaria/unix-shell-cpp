@@ -87,14 +87,12 @@ int main(int argc,char **argv) {
                 }
             }
             else if(c=='\\'){
-                if(!inSingleQuote&&!isDoubleQuote){
-                    if(hash){
-                        current+=c;
-                        hash=!hash;
-                    }
-                    else{
-                        hash=!hash;
-                    }
+                if(hash){
+                    current+=c;
+                    hash=!hash;
+                }
+                else{
+                    hash=!hash;
                 }
             }
             else if (c == '\'') {
