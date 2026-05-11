@@ -14,7 +14,12 @@ int main() {
      cout << "$ ";
    string s;
    getline(cin,s);
-   cout<<s<<": command not found\n";
+   if(s=="exit"){
+    gay=false;
+   }
+   else{
+    cout<<s<<": command not found\n";
+   }
    
   }
 
