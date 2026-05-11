@@ -110,7 +110,7 @@ int main(int argc,char **argv) {
             string target = parts[1];
 
             // Check if it's a builtin
-            if (target == "exit" || target == "echo" || target == "type") {
+            if (target == "exit" || target == "echo" || target == "type"|| target=="pwd") {
                 cout << target << " is a shell builtin" << endl;
                 continue;
             }
