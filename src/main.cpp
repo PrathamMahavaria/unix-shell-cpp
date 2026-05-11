@@ -72,19 +72,38 @@ int main(int argc,char **argv) {
         string current = "";
         bool inSingleQuote = false;
         bool isDoubleQuote = false;
-
+        bool hash=false;
         for (char c : line) {
             if (c=='\"'){
                 if(inSingleQuote){
                     current+=c;
                 }
+                else if(hash){
+                    current+=c;
+                    hash=!hash;
+                }
                 else{
                     isDoubleQuote=!isDoubleQuote;
+                }
+            }
+            else if(c=='\\'){
+                if(!inSingleQuote&&!isDoubleQuote){
+                    if(hash){
+                        current+=c;
+                        hash=!hash;
+                    }
+                    else{
+                        hash=!hash;
+                    }
                 }
             }
             else if (c == '\'') {
                 if(isDoubleQuote){
                     current+=c;
+                }
+                else if(hash){
+                    current=+c;
+                    hash=!hash;
                 }
                 else{
                     inSingleQuote = !inSingleQuote;
