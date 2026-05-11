@@ -74,7 +74,7 @@ int main(int argc,char **argv) {
         bool isDoubleQuote = false;
 
         for (char c : line) {
-            if (c=='"'){
+            if (c=='\"'){
                 if(inSingleQuote){
                     current+=c;
                 }
@@ -91,7 +91,6 @@ int main(int argc,char **argv) {
                 }
                 
             }
-
             else if (c == ' ' && !inSingleQuote&&!isDoubleQuote) {
 
                 if (!current.empty()) {
