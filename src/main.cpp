@@ -108,7 +108,19 @@ int main(int argc,char **argv) {
                 }
                 
             }
-            else if (c == ' ' && !inSingleQuote && !isDoubleQuote && !hash) {
+            else if (c == ' ' && !inSingleQuote && !isDoubleQuote) {
+
+                if(hash){
+                    current+=c;
+                    hash=!hash;
+                    continue;
+                }
+                else{
+                    if (!current.empty()) {
+                    parts.push_back(current);
+                    current = "";
+                    }
+                }
 
                 if (!current.empty()) {
                     parts.push_back(current);
@@ -116,6 +128,7 @@ int main(int argc,char **argv) {
                 }
 
             }
+            
 
             else {
 
