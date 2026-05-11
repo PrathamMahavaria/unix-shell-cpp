@@ -82,7 +82,7 @@ int main(int argc,char **argv) {
                     isDoubleQuote=!isDoubleQuote;
                 }
             }
-            if (c == '\'') {
+            else if (c == '\'') {
                 if(isDoubleQuote){
                     current+=c;
                 }
