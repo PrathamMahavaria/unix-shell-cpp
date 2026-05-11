@@ -93,7 +93,13 @@ int main() {
       }
     }
     else{
-      cout<<s<<": command not found\n";
+      int a=0;
+      for(int i=0;i<s.size();i++){
+        if(s[i]==' '){
+          a++;
+        }
+      }
+      cout<<"Program was passed "<<a<<"args (including program name).\n";
     }
 
    }
