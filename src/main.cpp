@@ -108,7 +108,7 @@ int main(int argc,char **argv) {
                 }
                 
             }
-            else if (c == ' ' && !inSingleQuote&&!isDoubleQuote) {
+            else if (c == ' ' && !inSingleQuote && !isDoubleQuote && !hash) {
 
                 if (!current.empty()) {
                     parts.push_back(current);
