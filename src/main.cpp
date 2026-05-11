@@ -74,7 +74,7 @@ int main(int argc,char **argv) {
         bool isDoubleQuote = false;
         bool hash=false;
         for (char c : line) {
-            if (c=='"'){
+            if (c=='\"'){
                 if(inSingleQuote){
                     current+=c;
                 }
@@ -100,7 +100,7 @@ int main(int argc,char **argv) {
                     current+=c;
                 }
                 else if(hash){
-                    current=+c;
+                    current+=c;
                     hash=!hash;
                 }
                 else{
