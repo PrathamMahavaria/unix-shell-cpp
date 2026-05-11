@@ -93,13 +93,13 @@ int main() {
       }
     }
     else{
-      int a=0;
+      int a=1;
       for(int i=0;i<s.size();i++){
         if(s[i]==' '){
           a++;
         }
       }
-      cout<<"Program was passed "<<a<<"args (including program name).\n";
+      cout<<"Program was passed "<<a<<" args (including program name).\n";
     }
 
    }
