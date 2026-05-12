@@ -5,21 +5,49 @@
 #include <sstream>
 #include <vector>
 #include <unistd.h>
+#include <fcntl.h>
 #include <sys/wait.h>
 using namespace std;
 
-void launch(char **args) {
+void launch(char **args,bool redirectStdout,string outfile) {
+
     pid_t pid = fork();
+
     if (pid == 0) {
+
         // child process
+
+        if (redirectStdout) {
+
+            int fd = open(
+                outfile.c_str(),
+                O_WRONLY | O_CREAT | O_TRUNC,
+                0644
+            );
+
+            if (fd < 0) {
+                perror("open");
+                exit(1);
+            }
+
+            dup2(fd, STDOUT_FILENO);
+
+            close(fd);
+        }
+
         execvp(args[0], args);
+
         // only reaches here if execvp fails
         perror(args[0]);
         exit(1);
+
     } else if (pid < 0) {
+
         perror("fork");
+
     } else {
-        // parent waits for child to finish
+
+        // parent waits
         int status;
         waitpid(pid, &status, 0);
     }
@@ -69,6 +97,11 @@ int main(int argc,char **argv) {
         getline(cin,line);
         vector<string> parts;
 
+        bool redirectStdout = false;
+        string outfile;
+        vector<string> cleanParts;
+
+        
         string current = "";
         bool inSingleQuote = false;
         bool isDoubleQuote = false;
@@ -145,6 +178,25 @@ int main(int argc,char **argv) {
             parts.push_back(current);
         }
 
+
+        for (int i = 0; i < parts.size(); i++) {
+
+            if (parts[i] == ">") {
+
+                redirectStdout = true;
+                outfile = parts[i + 1];
+                break;
+            }
+
+            cleanParts.push_back(parts[i]);
+        }
+
+        if (redirectStdout) {
+            parts = cleanParts;
+        }
+        if (parts.empty()) {
+            continue;
+        }
         string cmd = parts[0];
 
         // --------------------------
@@ -258,8 +310,6 @@ int main(int argc,char **argv) {
         for (auto &p : parts)
         args.push_back(const_cast<char*>(p.c_str()));args.push_back(nullptr);
 
-        launch(args.data());
-
+        launch(args.data(),redirectStdout,outfile);
     }
 }
-
