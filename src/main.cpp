@@ -68,7 +68,7 @@ void launch(char **args,
 
         execvp(args[0], args);
 
-        perror(args[0]);
+        
         exit(1);
 
     } 
