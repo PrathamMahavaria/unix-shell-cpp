@@ -219,7 +219,7 @@ int main(int argc,char **argv) {
     cleanParts.push_back(parts[i]);
 }
 
-        if (redirectStdout) {
+        if (redirectStdout || redirectStderr) {
             parts = cleanParts;
         }
         if (parts.empty()) {
