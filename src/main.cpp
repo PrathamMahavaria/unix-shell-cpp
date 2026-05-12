@@ -36,7 +36,7 @@ void launch(char **args,
             if (fd < 0) {
                 execvp(args[0], args);
 
-                cerr << args[0] << ": command not found" << endl;
+                fprintf(stderr, "%s: command not found\n", args[0]);
                 exit(1);
             }
 
