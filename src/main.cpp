@@ -39,7 +39,6 @@ void launch(char **args,
             }
 
             dup2(fd, STDOUT_FILENO);
-
             close(fd);
         }
 
@@ -48,12 +47,12 @@ void launch(char **args,
 
             int flags = O_WRONLY | O_CREAT;
 
-            if (appendStdout)
+            if (appendStderr)
                 flags |= O_APPEND;
             else
                 flags |= O_TRUNC;
 
-            int fd = open(outfile.c_str(), flags, 0644);
+            int fd = open(errfile.c_str(), flags, 0644);
 
             if (fd < 0) {
                 perror("open");
@@ -61,7 +60,6 @@ void launch(char **args,
             }
 
             dup2(fd, STDERR_FILENO);
-
             close(fd);
         }
 
@@ -70,42 +68,16 @@ void launch(char **args,
         perror(args[0]);
         exit(1);
 
-    } else if (pid < 0) {
-
+    } 
+    else if (pid < 0) {
         perror("fork");
-
-    } else {
-
+    } 
+    else {
         int status;
         waitpid(pid, &status, 0);
     }
 }
-bool checkIfExec(string cmd){
-const char* pathEnv = getenv("PATH");
-            if (!pathEnv) {
-                cout << cmd << ": not found" << endl;
-                return false;
-            }
 
-            string pathStr = pathEnv;
-            stringstream ss(pathStr);
-            string dir;
-            bool found = false;
-
-            while (getline(ss, dir, ':')) {
-                string fullPath = dir + "/" + cmd;
-                if (access(fullPath.c_str(), X_OK) == 0) {
-                    return true;
-                    found = true;
-                    break;
-                }
-            }
-
-            if (!found)
-                cout << cmd << ": not found" << endl;
-
-            return false;
-}
 
 void builtin_pwd() {
     char cwd[1024];
@@ -350,7 +322,7 @@ int main(int argc,char **argv) {
         // --------------------------
         // External command
         // --------------------------
-        if(!checkIfExec(cmd)){continue;};
+        
         vector<char*> args;
         for (auto &p : parts)
         args.push_back(const_cast<char*>(p.c_str()));args.push_back(nullptr);
