@@ -116,7 +116,8 @@ int main(int argc,char **argv) {
         string line;
         getline(cin,line);
         vector<string> parts;
-
+        bool redirectStderr = false;
+        string errfile;
         bool redirectStdout = false;
         string outfile;
         vector<string> cleanParts;
