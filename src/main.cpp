@@ -8,7 +8,6 @@
 #include <fcntl.h>
 #include <sys/wait.h>
 using namespace std;
-
 void launch(char **args,
             bool redirectStdout,
             string outfile,
@@ -53,24 +52,28 @@ void launch(char **args,
                 flags |= O_TRUNC;
 
             int fd = open(errfile.c_str(), flags, 0644);
-            execvp(args[0], args);
 
-                fprintf(stderr, "%s: command not found\n", args[0]);
+            if (fd < 0) {
+                perror("open");
                 exit(1);
+            }
 
             dup2(fd, STDERR_FILENO);
             close(fd);
         }
 
+        // execute command
         execvp(args[0], args);
 
-        
+        // only runs if execvp fails
+        fprintf(stderr, "%s: command not found\n", args[0]);
         exit(1);
+    }
 
-    } 
     else if (pid < 0) {
         perror("fork");
-    } 
+    }
+
     else {
         int status;
         waitpid(pid, &status, 0);
