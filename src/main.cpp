@@ -34,9 +34,7 @@ void launch(char **args,
             int fd = open(outfile.c_str(), flags, 0644);
 
             if (fd < 0) {
-                execvp(args[0], args);
-
-                fprintf(stderr, "%s: command not found\n", args[0]);
+                perror("open");
                 exit(1);
             }
 
@@ -55,10 +53,10 @@ void launch(char **args,
                 flags |= O_TRUNC;
 
             int fd = open(errfile.c_str(), flags, 0644);
-            if (fd < 0) {
-                perror("open");
+            execvp(args[0], args);
+
+                fprintf(stderr, "%s: command not found\n", args[0]);
                 exit(1);
-            }
 
             dup2(fd, STDERR_FILENO);
             close(fd);
