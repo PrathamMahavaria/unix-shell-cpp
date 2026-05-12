@@ -34,7 +34,7 @@ void launch(char **args,
             int fd = open(outfile.c_str(), flags, 0644);
 
             if (fd < 0) {
-                perror("open");
+                cerr << args[0] << ": command not found" << endl;
                 exit(1);
             }
 
