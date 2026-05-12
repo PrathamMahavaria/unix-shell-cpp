@@ -206,17 +206,7 @@ int main(int argc,char **argv) {
             return 0;
         }
 
-        // --------------------------
-        // Built-in: echo
-        // --------------------------
-        if (cmd == "echo") {
-            for (size_t i = 1; i < parts.size(); i++) {
-                cout << parts[i];
-                if (i + 1 < parts.size()) cout << " ";
-            }
-            cout << '\n';
-            continue;
-        }
+        
 
 
         // pwd
