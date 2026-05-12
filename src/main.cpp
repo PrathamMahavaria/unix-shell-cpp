@@ -38,7 +38,6 @@ void launch(char **args,
 
                 cerr << args[0] << ": command not found" << endl;
                 exit(1);
-                exit(1);
             }
 
             dup2(fd, STDOUT_FILENO);
@@ -56,7 +55,6 @@ void launch(char **args,
                 flags |= O_TRUNC;
 
             int fd = open(errfile.c_str(), flags, 0644);
-
             if (fd < 0) {
                 perror("open");
                 exit(1);
