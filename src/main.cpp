@@ -181,7 +181,7 @@ int main(int argc,char **argv) {
 
         for (int i = 0; i < parts.size(); i++) {
 
-            if (parts[i] == ">") {
+            if (parts[i] == ">"||parts[i]=="1>") {
 
                 redirectStdout = true;
                 outfile = parts[i + 1];
