@@ -9,14 +9,17 @@
 #include <sys/wait.h>
 using namespace std;
 
-void launch(char **args,bool redirectStdout,string outfile) {
+void launch(char **args,
+            bool redirectStdout,
+            string outfile,
+            bool redirectStderr,
+            string errfile) {
 
     pid_t pid = fork();
 
     if (pid == 0) {
 
-        // child process
-
+        // stdout redirect
         if (redirectStdout) {
 
             int fd = open(
@@ -35,9 +38,27 @@ void launch(char **args,bool redirectStdout,string outfile) {
             close(fd);
         }
 
+        // stderr redirect
+        if (redirectStderr) {
+
+            int fd = open(
+                errfile.c_str(),
+                O_WRONLY | O_CREAT | O_TRUNC,
+                0644
+            );
+
+            if (fd < 0) {
+                perror("open");
+                exit(1);
+            }
+
+            dup2(fd, STDERR_FILENO);
+
+            close(fd);
+        }
+
         execvp(args[0], args);
 
-        // only reaches here if execvp fails
         perror(args[0]);
         exit(1);
 
@@ -47,7 +68,6 @@ void launch(char **args,bool redirectStdout,string outfile) {
 
     } else {
 
-        // parent waits
         int status;
         waitpid(pid, &status, 0);
     }
@@ -181,15 +201,22 @@ int main(int argc,char **argv) {
 
         for (int i = 0; i < parts.size(); i++) {
 
-            if (parts[i] == ">"||parts[i]=="1>") {
+    if (parts[i] == ">" || parts[i] == "1>") {
 
-                redirectStdout = true;
-                outfile = parts[i + 1];
-                break;
-            }
+        redirectStdout = true;
+        outfile = parts[i + 1];
+        break;
+    }
 
-            cleanParts.push_back(parts[i]);
-        }
+    if (parts[i] == "2>") {
+
+        redirectStderr = true;
+        errfile = parts[i + 1];
+        break;
+    }
+
+    cleanParts.push_back(parts[i]);
+}
 
         if (redirectStdout) {
             parts = cleanParts;
@@ -300,6 +327,10 @@ int main(int argc,char **argv) {
         for (auto &p : parts)
         args.push_back(const_cast<char*>(p.c_str()));args.push_back(nullptr);
 
-        launch(args.data(),redirectStdout,outfile);
+        launch(args.data(),
+       redirectStdout,
+       outfile,
+       redirectStderr,
+       errfile);
     }
 }
