@@ -12,8 +12,10 @@ using namespace std;
 void launch(char **args,
             bool redirectStdout,
             string outfile,
+            bool appendStdout,
             bool redirectStderr,
-            string errfile) {
+            string errfile,
+            bool appendStderr) {
 
     pid_t pid = fork();
 
@@ -22,11 +24,14 @@ void launch(char **args,
         // stdout redirect
         if (redirectStdout) {
 
-            int fd = open(
-                outfile.c_str(),
-                O_WRONLY | O_CREAT | O_TRUNC,
-                0644
-            );
+            int flags = O_WRONLY | O_CREAT;
+
+            if (appendStdout)
+                flags |= O_APPEND;
+            else
+                flags |= O_TRUNC;
+
+            int fd = open(outfile.c_str(), flags, 0644);
 
             if (fd < 0) {
                 perror("open");
@@ -41,11 +46,14 @@ void launch(char **args,
         // stderr redirect
         if (redirectStderr) {
 
-            int fd = open(
-                errfile.c_str(),
-                O_WRONLY | O_CREAT | O_TRUNC,
-                0644
-            );
+            int flags = O_WRONLY | O_CREAT;
+
+            if (appendStdout)
+                flags |= O_APPEND;
+            else
+                flags |= O_TRUNC;
+
+            int fd = open(outfile.c_str(), flags, 0644);
 
             if (fd < 0) {
                 perror("open");
@@ -119,6 +127,8 @@ int main(int argc,char **argv) {
         bool redirectStderr = false;
         string errfile;
         bool redirectStdout = false;
+        bool appendStdout = false;
+        bool appendStderr = false;
         string outfile;
         vector<string> cleanParts;
 
@@ -205,13 +215,30 @@ int main(int argc,char **argv) {
     if (parts[i] == ">" || parts[i] == "1>") {
 
         redirectStdout = true;
+        appendStdout = false;
         outfile = parts[i + 1];
         break;
     }
 
+    if (parts[i] == ">>" || parts[i] == "1>>") {
+
+        redirectStdout = true;
+        appendStdout = true;
+        outfile = parts[i + 1];
+        break;
+    }
+
+    if (parts[i] == "2>>") {
+
+        redirectStderr = true;
+        appendStderr = true;
+        errfile = parts[i + 1];
+        break;
+    }
     if (parts[i] == "2>") {
 
         redirectStderr = true;
+        appendStderr = false;
         errfile = parts[i + 1];
         break;
     }
@@ -329,9 +356,11 @@ int main(int argc,char **argv) {
         args.push_back(const_cast<char*>(p.c_str()));args.push_back(nullptr);
 
         launch(args.data(),
-       redirectStdout,
-       outfile,
-       redirectStderr,
-       errfile);
+        redirectStdout,
+        outfile,
+        appendStdout,
+        redirectStderr,
+        errfile,
+        appendStderr);
     }
 }
