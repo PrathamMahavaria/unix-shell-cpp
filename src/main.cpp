@@ -6,15 +6,11 @@
 #include <vector>
 #include <unistd.h>
 #include <fcntl.h>
+#include <readline/readline.h>
+#include <readline/history.h>
 #include <sys/wait.h>
 using namespace std;
-void launch(char **args,
-            bool redirectStdout,
-            string outfile,
-            bool appendStdout,
-            bool redirectStderr,
-            string errfile,
-            bool appendStderr) {
+void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,bool redirectStderr,string errfile,bool appendStderr) {
 
     pid_t pid = fork();
 
@@ -87,16 +83,55 @@ void builtin_pwd() {
     cout << cwd << endl;
 }
 
+char* builtin_generator(const char* text, int state) {
 
+    static vector<string> builtins = {"echo", "exit"};
+    static int index;
+    static string match;
+
+    if (state == 0) {
+        index = 0;
+        match = text;
+    }
+
+    while (index < builtins.size()) {
+
+        string name = builtins[index];
+        index++;
+
+        if (name.find(match) == 0) {
+            return strdup(name.c_str());
+        }
+    }
+
+    return nullptr;
+}
+
+char** my_completion(const char* text, int start, int end) {
+    rl_attempted_completion_over = 1;
+
+    return rl_completion_matches(text, builtin_generator);
+}
 
 int main(int argc,char **argv) {
     cout << unitbuf;
     cerr << unitbuf;
 
+    rl_attempted_completion_function = my_completion;
+    
     while (true) {
-        cout << "$ ";
-        string line;
-        getline(cin,line);
+        
+        char* input = readline("$ ");
+
+        if (!input)
+            break;
+
+        string line = input;
+
+        if (!line.empty())
+            add_history(input);
+
+        free(input);
         vector<string> parts;
         bool redirectStderr = false;
         string errfile;
@@ -269,11 +304,9 @@ int main(int argc,char **argv) {
 
             
             
-                if (chdir(path) != 0) {
+            if (chdir(path) != 0) {
                 cout << "cd: " << path << ": No such file or directory\n";
-            
-
-            continue;
+                continue;
             }
             continue;
             
