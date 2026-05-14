@@ -171,6 +171,7 @@ int main(int argc,char **argv) {
 
     rl_attempted_completion_function = my_completion;
 
+    vector<string>hist;
     while (true) {
         
         char* input = readline("$ ");
@@ -178,8 +179,10 @@ int main(int argc,char **argv) {
         if (!input)
             break;
 
-        string line = input;
 
+
+        string line = input;
+        hist.push_back(line);
         if (!line.empty())
             add_history(input);
 
@@ -323,7 +326,12 @@ int main(int argc,char **argv) {
         }
 
         
-
+        else if(cmd=="history"){
+            for(int i=0;i<hist.size();i++){
+                cout<<hist[i]<<"\n";
+            }
+            
+        }
 
         // pwd
         else if(cmd=="pwd"){
