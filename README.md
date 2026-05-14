@@ -1,34 +1,140 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/a603d05f-8ed2-4987-8f45-b58c98a8f15e)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
+# Unix Shell Implementation
 
-This is a starting point for C++ solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+A Unix-like shell implemented in C++ using POSIX system calls and GNU Readline.
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+This project was built as part of the CodeCrafters "Build Your Own Shell" challenge and implements core shell functionality including command parsing, process management, redirection, history persistence, and command auto-completion.
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+---
 
-# Passing the first stage
+## Features
 
-The entry point for your `shell` implementation is in `src/main.cpp`. Study and
-uncomment the relevant code, then run the command below to execute the tests on
-our servers:
+### Shell Core
+- REPL-based interactive shell
+- External command execution using:
+  - `fork()`
+  - `execvp()`
+  - `waitpid()`
+- PATH-based executable resolution
 
-```sh
-codecrafters submit
+### Built-in Commands
+- `cd`
+- `pwd`
+- `type`
+- `history`
+- `exit`
+
+### Command Parsing
+- Single quotes `'`
+- Double quotes `"`
+- Escape sequences `\`
+
+### Redirection
+- Standard output redirection:
+  - `>`
+  - `>>`
+- Standard error redirection:
+  - `2>`
+  - `2>>`
+
+### History
+- Interactive history navigation
+- Persistent history using `HISTFILE`
+- History read/write/append support:
+  - `history -r`
+  - `history -w`
+  - `history -a`
+
+### Auto-completion
+- TAB-based command completion
+- Executable completion by scanning PATH directories
+- GNU Readline integration
+
+---
+
+## Technologies Used
+
+- C++
+- POSIX System Calls
+- GNU Readline
+- Linux/macOS Terminal APIs
+
+---
+
+## Build Instructions
+
+### Requirements
+
+- g++
+- GNU Readline
+- CMake (optional)
+
+### Install Readline
+
+Ubuntu/Debian:
+
+```bash
+sudo apt install libreadline-dev
 ```
 
-Time to move on to the next stage!
+macOS (Homebrew):
 
-# Stage 2 & beyond
+```bash
+brew install readline
+```
 
-Note: This section is for stages 2 and beyond.
+---
 
-1. Ensure you have `cmake` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main.cpp`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+## Build
+
+```bash
+g++ src/main.cpp -lreadline -o shell
+```
+
+---
+
+## Run
+
+```bash
+./shell
+```
+
+---
+
+## Example Commands
+
+```bash
+echo hello
+pwd
+ls
+cat file.txt
+
+echo hello > output.txt
+cat missing.txt 2> errors.txt
+
+history
+history 5
+```
+
+---
+
+## Concepts Learned
+
+- Process creation and execution
+- File descriptors and `dup2()`
+- Environment variables
+- Terminal interaction
+- Command parsing
+- Interactive shells
+- History management
+- Dynamic executable discovery
+- POSIX APIs
+
+---
+
+## Future Improvements
+
+- Pipeline support (`|`)
+- Background jobs (`&`)
+- Signal handling (`Ctrl+C`)
+- Wildcard expansion
+- Alias support
