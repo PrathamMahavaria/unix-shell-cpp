@@ -9,6 +9,8 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include <sys/wait.h>
+#include <dirent.h>
+#include <set>
 using namespace std;
 void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,bool redirectStderr,string errfile,bool appendStderr) {
 
@@ -82,26 +84,76 @@ void builtin_pwd() {
     getcwd(cwd, sizeof(cwd));
     cout << cwd << endl;
 }
-
 char* builtin_generator(const char* text, int state) {
 
-    static vector<string> builtins = {"echo", "exit"};
+    static vector<string> matches;
     static int index;
-    static string match;
 
     if (state == 0) {
+
+        matches.clear();
         index = 0;
-        match = text;
+
+        set<string> uniqueMatches;
+
+        string prefix = text;
+
+        // Builtins
+        vector<string> builtins = {"echo", "exit"};
+
+        for (auto &cmd : builtins) {
+
+            if (cmd.find(prefix) == 0) {
+
+                uniqueMatches.insert(cmd);
+                matches.push_back(cmd);
+            }
+        }
+
+        // PATH executables
+        const char* pathEnv = getenv("PATH");
+
+        if (pathEnv) {
+
+            string pathStr = pathEnv;
+            stringstream ss(pathStr);
+            string dir;
+
+            while (getline(ss, dir, ':')) {
+
+                DIR* dp = opendir(dir.c_str());
+
+                if (!dp)
+                    continue;
+
+                struct dirent* entry;
+
+                while ((entry = readdir(dp)) != nullptr) {
+
+                    string file = entry->d_name;
+
+                    // prefix match
+                    if (file.find(prefix) != 0)
+                        continue;
+
+                    string fullPath = dir + "/" + file;
+
+                    // executable?
+                    if (access(fullPath.c_str(), X_OK) == 0) {
+
+                        if (uniqueMatches.insert(file).second) {
+                            matches.push_back(file);
+                        }
+                    }
+                }
+
+                closedir(dp);
+            }
+        }
     }
 
-    while (index < builtins.size()) {
-
-        string name = builtins[index];
-        index++;
-
-        if (name.find(match) == 0) {
-            return strdup(name.c_str());
-        }
+    if (index < matches.size()) {
+        return strdup(matches[index++].c_str());
     }
 
     return nullptr;
@@ -118,7 +170,7 @@ int main(int argc,char **argv) {
     cerr << unitbuf;
 
     rl_attempted_completion_function = my_completion;
-    
+
     while (true) {
         
         char* input = readline("$ ");
@@ -359,8 +411,11 @@ int main(int argc,char **argv) {
         // --------------------------
         
         vector<char*> args;
-        for (auto &p : parts)
-        args.push_back(const_cast<char*>(p.c_str()));args.push_back(nullptr);
+        for (auto &p : parts) {
+            args.push_back(const_cast<char*>(p.c_str()));
+        }
+
+        args.push_back(nullptr);
 
         launch(args.data(),
         redirectStdout,
