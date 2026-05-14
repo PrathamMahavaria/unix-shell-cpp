@@ -328,9 +328,10 @@ int main(int argc,char **argv) {
         
         else if(cmd=="history"){
             for(int i=0;i<hist.size();i++){
+                cout<<i+1<<" ";
                 cout<<hist[i]<<"\n";
             }
-            
+
         }
 
         // pwd
