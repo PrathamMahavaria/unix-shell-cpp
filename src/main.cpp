@@ -174,6 +174,28 @@ int main(int argc,char **argv) {
 
     vector<string>hist;
     int last_appended = 0;
+    string histPath;
+
+    const char* hf = getenv("HISTFILE");
+
+    if (hf)
+        histPath = hf;
+    else
+        histPath = ".myshell_history";
+    
+        
+    ifstream fin(histPath);
+
+    string s;
+
+    while (getline(fin, s)) {
+
+        if (s.empty())
+            continue;
+
+        hist.push_back(s);
+        add_history(s.c_str());
+    }    
     while (true) {
         
         char* input = readline("$ ");
@@ -324,6 +346,11 @@ int main(int argc,char **argv) {
         // Built-in: exit
         // --------------------------
         if (cmd == "exit") {
+            ofstream fout(histPath);
+
+            for (auto &x : hist) {
+                fout << x << "\n";
+            }
             return 0;
         }
 
