@@ -331,7 +331,7 @@ int main(int argc,char **argv) {
                 cout<<i+1<<" ";
                 cout<<hist[i]<<"\n";
             }
-
+            continue ;
         }
 
         // pwd
