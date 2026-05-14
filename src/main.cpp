@@ -173,6 +173,7 @@ int main(int argc,char **argv) {
     rl_attempted_completion_function = my_completion;
 
     vector<string>hist;
+    int last_appended = 0;
     while (true) {
         
         char* input = readline("$ ");
@@ -367,9 +368,10 @@ int main(int argc,char **argv) {
                     continue;
                 }
 
-                for (auto &x : hist) {
-                    fout << x << "\n";
+                for (int i = last_appended; i < hist.size(); i++) {
+                    fout << hist[i] << "\n";
                 }
+                last_appended = hist.size();
 
                 continue;
             }
