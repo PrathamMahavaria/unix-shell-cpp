@@ -335,12 +335,13 @@ int main(int argc,char **argv) {
             continue ;
             }
             else{
-                char t=parts[1][0];
-                int l=t-48;
-                for(int i=l;i<hist.size();i++){
-                cout<<i+1<<" ";
-                cout<<hist[i]<<"\n";
-            }
+                int n = stoi(parts[1]);
+
+                int start = max(0, (int)hist.size() - n);
+
+                for (int i = start; i < hist.size(); i++) {
+                    cout << i + 1 << " " << hist[i] << "\n";
+                }
             continue ;
             }
         }
