@@ -327,11 +327,22 @@ int main(int argc,char **argv) {
 
         
         else if(cmd=="history"){
-            for(int i=0;i<hist.size();i++){
+            if(parts.size()==1){
+                for(int i=0;i<hist.size();i++){
                 cout<<i+1<<" ";
                 cout<<hist[i]<<"\n";
             }
             continue ;
+            }
+            else{
+                char t=parts[1][0];
+                int l=t-48;
+                for(int i=l;i<hist.size();i++){
+                cout<<i+1<<" ";
+                cout<<hist[i]<<"\n";
+            }
+            continue ;
+            }
         }
 
         // pwd
