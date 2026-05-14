@@ -10,6 +10,7 @@
 #include <readline/history.h>
 #include <sys/wait.h>
 #include <dirent.h>
+#include <fstream>
 #include <set>
 using namespace std;
 void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,bool redirectStderr,string errfile,bool appendStderr) {
@@ -333,6 +334,29 @@ int main(int argc,char **argv) {
                 cout<<hist[i]<<"\n";
             }
             continue ;
+            }
+            else if (parts.size() >= 3 && parts[1] == "-r") {
+
+                string filename = parts[2];
+
+                ifstream fin(filename);
+
+                if (!fin) {
+                    cout << "cannot open file\n";
+                    continue;
+                }
+
+                string s;
+
+                while (getline(fin, s)) {
+
+                    if (s.empty())
+                        continue;
+
+                    hist.push_back(s);
+                }
+
+                continue;
             }
             else{
                 int n = stoi(parts[1]);
