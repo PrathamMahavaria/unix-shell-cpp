@@ -358,6 +358,13 @@ int main(int argc,char **argv) {
 
                 continue;
             }
+            else if (parts.size() >= 3 && parts[1] == "-w"){
+                ofstream fout(parts[2]);
+                for (auto &x : hist) {
+                    fout << x << "\n";
+                }
+                continue ;
+            }
             else{
                 int n = stoi(parts[1]);
 
