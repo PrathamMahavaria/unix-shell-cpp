@@ -19,7 +19,7 @@ void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,boo
 
     if (pid == 0) {
 
-        // stdout redirect
+       
         if (redirectStdout) {
 
             int flags = O_WRONLY | O_CREAT;
@@ -40,7 +40,7 @@ void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,boo
             close(fd);
         }
 
-        // stderr redirect
+     
         if (redirectStderr) {
 
             int flags = O_WRONLY | O_CREAT;
@@ -61,10 +61,8 @@ void launch(char **args,bool redirectStdout,string outfile,bool appendStdout,boo
             close(fd);
         }
 
-        // execute command
+      
         execvp(args[0], args);
-
-        // only runs if execvp fails
         fprintf(stderr, "%s: command not found\n", args[0]);
         exit(1);
     }
@@ -99,8 +97,8 @@ char* builtin_generator(const char* text, int state) {
 
         string prefix = text;
 
-        // Builtins
-        vector<string> builtins = {"echo", "exit"};
+       
+        vector<string> builtins = {"echo", "exit", "type", "history"};
 
         for (auto &cmd : builtins) {
 
@@ -111,7 +109,7 @@ char* builtin_generator(const char* text, int state) {
             }
         }
 
-        // PATH executables
+    
         const char* pathEnv = getenv("PATH");
 
         if (pathEnv) {
@@ -133,13 +131,13 @@ char* builtin_generator(const char* text, int state) {
 
                     string file = entry->d_name;
 
-                    // prefix match
+                   
                     if (file.find(prefix) != 0)
                         continue;
 
                     string fullPath = dir + "/" + file;
 
-                    // executable?
+                  
                     if (access(fullPath.c_str(), X_OK) == 0) {
 
                         if (uniqueMatches.insert(file).second) {
@@ -229,7 +227,7 @@ int main(int argc,char **argv) {
 
             char c = line[i];
 
-            // inside single quotes
+      
             if (inSingleQuote) {
 
                 if (c == '\'') {
@@ -242,7 +240,7 @@ int main(int argc,char **argv) {
                 continue;
             }
 
-            // inside double quotes
+           
             if (isDoubleQuote) {
 
                 if (c == '"') {
@@ -260,7 +258,7 @@ int main(int argc,char **argv) {
                 continue;
             }
 
-            // entering quotes
+         
             if (c == '\'') {
                 inSingleQuote = true;
                 continue;
@@ -271,7 +269,7 @@ int main(int argc,char **argv) {
                 continue;
             }
 
-            // backslash escaping
+           
             if (c == '\\' && i + 1 < line.size()) {
 
                 current += line[i + 1];
@@ -279,7 +277,7 @@ int main(int argc,char **argv) {
                 continue;
             }
 
-            // token split
+           
             if (c == ' ') {
 
                 if (!current.empty()) {
@@ -342,9 +340,6 @@ int main(int argc,char **argv) {
         }
         string cmd = parts[0];
 
-        // --------------------------
-        // Built-in: exit
-        // --------------------------
         if (cmd == "exit") {
             ofstream fout(histPath);
 
@@ -421,7 +416,7 @@ int main(int argc,char **argv) {
             }
         }
 
-        // pwd
+
         else if(cmd=="pwd"){
             builtin_pwd();
             continue;
@@ -463,9 +458,7 @@ int main(int argc,char **argv) {
 
 
 
-        // --------------------------
-        // Built-in: type
-        // --------------------------
+
         if (cmd == "type" && parts.size() >= 2) {
             string target = parts[1];
 
@@ -502,9 +495,7 @@ int main(int argc,char **argv) {
             continue;
         }
 
-        // --------------------------
-        // External command
-        // --------------------------
+
         
         vector<char*> args;
         for (auto &p : parts) {
